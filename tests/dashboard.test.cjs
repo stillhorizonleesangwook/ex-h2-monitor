@@ -5,7 +5,7 @@ class Element{
  append(...e){this.children.push(...e)}replaceChildren(...e){this.children=e;this._text=''}setAttribute(){}addEventListener(){}
 }
 const html=fs.readFileSync('docs/index.html','utf8'), ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
-const scope={console,Date,Map,Set,Number,Object,Array,Math,JSON,Intl,document:{getElementById:id=>ids.get(id),createElement:tag=>new Element(tag),querySelectorAll:()=>[]},Option:class extends Element{constructor(t,v){super('option',t);this.value=v}},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync('docs/'+url,'utf8'))}),setInterval(){},setTimeout(){},window:{print(){}},Blob:class{},URL:{}};
+const scope={console,Date,Map,Set,Number,Object,Array,Math,JSON,Intl,document:{getElementById:id=>ids.get(id),createElement:tag=>new Element(tag),querySelectorAll:()=>[]},Option:class extends Element{constructor(t,v){super('option',t);this.value=v}},fetch:async url=>({ok:true,json:async()=>url==='data/latest.json'?{version:'1.0',state:'unverified',attemptAt:null,operationAt:null,realtimeAt:null,errors:[],rows:[],nationalAverage:null}:url==='data/history.json'?[]:JSON.parse(fs.readFileSync('docs/'+url,'utf8'))}),setInterval(){},setTimeout(){},window:{print(){}},Blob:class{},URL:{}};
 vm.createContext(scope);vm.runInContext(fs.readFileSync('docs/app.js','utf8'),scope);
 setImmediate(()=>{
  assert.match(ids.get('notice').textContent,/공식 API 검증 대기/);
