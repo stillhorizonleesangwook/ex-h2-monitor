@@ -1,10 +1,14 @@
 {
   "version": "1.0",
-  "state": "unverified",
-  "attemptAt": null,
+  "state": "missing_key",
+  "attemptAt": "2026-12-20T12:45:06+09:00",
   "operationAt": null,
   "realtimeAt": null,
-  "errors": [],
+  "errors": [
+    "H2_SERVICE_KEY 미등록"
+  ],
   "rows": [],
-  "nationalAverage": null
+  "nationalAverage": null,
+  "operationOk": false,
+  "realtimeOk": false
 }
