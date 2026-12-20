@@ -64,12 +64,25 @@ def matched(s,r):
  if s['review'] and not s['mappingApproved']: return False
  if s['direction']=='양방향': return True
  return norm(s['direction']) in n or s['mappingApproved']
+# Official K-Petro realtime codebook v1.0 (2024-08-22).
+CODEBOOK_VERSION='2024-08-22'
+OPER_CODES={'10':'영업정지','20':'영업마감','30':'운영중'}
+POS_CODES={'0':'영업중','1':'영업중지','2':'설비점검','3':'T/T교체','9':'기타고장'}
+CONGESTION_CODES={'0':'정보없음','1':'여유','2':'보통','3':'혼잡'}
+def code(r,key):
+ v=r.get(key)
+ return str(v).strip() if v is not None and not isinstance(v,bool) and str(v).strip() else None
+def decode(r,key,names,lookup):
+ v=code(r,key)
+ if v is not None: return lookup.get(v)
+ return names.get(str(r.get(key.replace('_cd','_nm')) or '').strip())
 def status(r):
- p=str(r.get('pos_sttus_nm') or '').strip(); o=str(r.get('oper_sttus_nm') or '').strip()
- for n in ('T/T교체','설비점검','휴무','영업중지','기타고장','영업마감'):
-  if n in p or n in o: return n
- if o in ('운영중','영업중') or p in ('운영중','영업중'): return '영업중'
- return None
+ o=decode(r,'oper_sttus_cd',{'영업정지':'영업정지','영업중지':'영업정지','영업마감':'영업마감','운영중':'운영중'},OPER_CODES)
+ p=decode(r,'pos_sttus_cd',{'영업중':'영업중','영업중지':'영업중지','점검중':'설비점검','설비점검':'설비점검','T/T 교체중':'T/T교체','T/T교체':'T/T교체','T/T교체중':'T/T교체','기타고장':'기타고장'},POS_CODES)
+ if o in ('영업정지','영업마감'): return o
+ return p if o=='운영중' else None
+def congestion(r):
+ return decode(r,'cnf_sttus_cd',{x:x for x in CONGESTION_CODES.values()},CONGESTION_CODES)
 def merge(stations,operation,realtime,previous,op_ok,rt_ok,ts):
  old={r['id']:r for r in previous.get('rows',[])}
  out=[]
@@ -78,16 +91,16 @@ def merge(stations,operation,realtime,previous,op_ok,rt_ok,ts):
   op=operation.get(i); rt=realtime.get(i)
   om=matched(s,op) if op_ok else False; rm=matched(s,rt) if rt_ok else False
   # Successful list missing a candidate invalidates old fields; failed request keeps last valid values only as reference.
-  row={'id':i,'apiName':op.get('chrstn_nm') if op else (prev.get('apiName') if not op_ok else None),'opMatch':om if op_ok else prev.get('opMatch',False),'rtMatch':rm if rt_ok else prev.get('rtMatch',False),'officialMatch':False,'price':None,'status':None,'pressure':None,'waiting':None,'congestion':None,'address':None,'priceAt':None,'statusAt':None,'sourceAt':None}
+  row={'id':i,'apiName':op.get('chrstn_nm') if op else (prev.get('apiName') if not op_ok else None),'opMatch':om if op_ok else prev.get('opMatch',False),'rtMatch':rm if rt_ok else prev.get('rtMatch',False),'officialMatch':False,'price':None,'status':None,'pressure':None,'waiting':None,'congestion':None,'operCode':None,'posCode':None,'congestionCode':None,'address':None,'priceAt':None,'statusAt':None,'sourceAt':None}
   if om:
    row.update(price=number(op.get('ntsl_pc'),1),address=op.get('road_nm_addr') or op.get('lotno_addr'),priceAt=ts)
   elif not op_ok:
    for k in ('price','address','priceAt'): row[k]=prev.get(k)
   if rm and (om or (not op_ok and prev.get('opMatch'))):
    stamp=timestamp(rt.get('last_mdfcn_dt'))
-   row.update(status=status(rt),pressure=number(rt.get('tt_pressr')),waiting=number(rt.get('wait_vhcle_alge')),congestion=rt.get('cnf_sttus_nm'),statusAt=ts,sourceAt=stamp)
+   row.update(status=status(rt),pressure=number(rt.get('tt_pressr')),waiting=number(rt.get('wait_vhcle_alge')),congestion=congestion(rt),operCode=code(rt,'oper_sttus_cd'),posCode=code(rt,'pos_sttus_cd'),congestionCode=code(rt,'cnf_sttus_cd'),statusAt=ts,sourceAt=stamp)
   elif not rt_ok and (om or (not op_ok and prev.get('opMatch'))):
-   for k in ('status','pressure','waiting','congestion','statusAt','sourceAt'): row[k]=prev.get(k)
+   for k in ('status','pressure','waiting','congestion','operCode','posCode','congestionCode','statusAt','sourceAt'): row[k]=prev.get(k)
   row['officialMatch']=bool(row['opMatch'] and row['rtMatch'])
   out.append(row)
  return out
@@ -104,7 +117,7 @@ def main():
   except Exception as e: errors.append(kind+': '+type(e).__name__); data[kind]=None
  op=data['operation'];rt=data['realtime'];rows=merge(stations,op or {},rt or {},old,op is not None,rt is not None,ts)
  prices=[number(r.get('ntsl_pc'),1) for r in (op or {}).values()];prices=[p for p in prices if p is not None]
- current={'version':'1.0','state':'ok' if not errors else 'partial' if op or rt else 'failed','attemptAt':ts,'operationAt':ts if op else old.get('operationAt'),'realtimeAt':ts if rt else old.get('realtimeAt'),'errors':errors,'operationOk':op is not None,'realtimeOk':rt is not None,'rows':rows,'nationalAverage':round(sum(prices)/len(prices),2) if prices else old.get('nationalAverage'),'nationalPriceCount':len(prices) if prices else old.get('nationalPriceCount'),'operationCount':len(op) if op else None,'realtimeCount':len(rt) if rt else None}
+ current={'version':'1.0','codebookVersion':CODEBOOK_VERSION,'state':'ok' if not errors else 'partial' if op or rt else 'failed','attemptAt':ts,'operationAt':ts if op else old.get('operationAt'),'realtimeAt':ts if rt else old.get('realtimeAt'),'errors':errors,'operationOk':op is not None,'realtimeOk':rt is not None,'rows':rows,'nationalAverage':round(sum(prices)/len(prices),2) if prices else old.get('nationalAverage'),'nationalPriceCount':len(prices) if prices else old.get('nationalPriceCount'),'operationCount':len(op) if op else None,'realtimeCount':len(rt) if rt else None}
  write('latest.json',current)
  if op and args.mode=='full':
   hist=read('history.json'); ps=[r['price'] for r in rows if r['priceAt']==ts and r['price'] is not None]

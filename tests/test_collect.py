@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import collect as c
 S={'id':'X1','name':'안성','alias':'안성','direction':'서울','review':'','mappingApproved':False}
 OP={'chrstn_mno':'X1','chrstn_nm':'H안성휴게소(서울방향)','ntsl_pc':'11290','road_nm_addr':'주소'}
-RT={'chrstn_mno':'X1','chrstn_nm':'H안성휴게소(서울방향)','oper_sttus_nm':'운영중','pos_sttus_nm':'영업중','tt_pressr':0,'wait_vhcle_alge':0,'last_mdfcn_dt':'20261220103000'}
+RT={'chrstn_mno':'X1','chrstn_nm':'H안성휴게소(서울방향)','oper_sttus_cd':30,'pos_sttus_cd':0,'cnf_sttus_cd':1,'oper_sttus_nm':'운영중','pos_sttus_nm':'영업중','tt_pressr':0,'wait_vhcle_alge':0,'last_mdfcn_dt':'20261220103000'}
 TS='2026-12-20T10:30:00+09:00'
 class TestCollector(unittest.TestCase):
  def test_parser(self):
@@ -31,6 +31,16 @@ class TestCollector(unittest.TestCase):
  def test_zero_and_missing(self):
   self.assertEqual(c.number('0'),0)
   for v in ('-',None,'∞','nan',-1): self.assertIsNone(c.number(v))
+ def test_official_codes(self):
+  for code,expected in [(0,'영업중'),(1,'영업중지'),(2,'설비점검'),(3,'T/T교체'),(9,'기타고장'),(7,None)]:
+   self.assertEqual(c.status({**RT,'pos_sttus_cd':code}),expected)
+  self.assertEqual(c.status({**RT,'oper_sttus_cd':10}),'영업정지')
+  self.assertEqual(c.status({**RT,'oper_sttus_cd':20}),'영업마감')
+  self.assertIsNone(c.status({**RT,'oper_sttus_cd':99}))
+  for code,expected in [(0,'정보없음'),(1,'여유'),(2,'보통'),(3,'혼잡'),(9,None)]:
+   self.assertEqual(c.congestion({**RT,'cnf_sttus_cd':code}),expected)
+  r=c.merge([S],{'X1':OP},{'X1':RT},{},True,True,TS)[0]
+  self.assertEqual((r['operCode'],r['posCode'],r['congestionCode'],r['congestion']),('30','0','1','여유'))
  def test_candidate_master(self):
   m=c.read('stations.json')['stations']
   self.assertEqual(len(m),39);self.assertEqual(len(set(s['id'] for s in m)),39)

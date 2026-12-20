@@ -29,7 +29,7 @@ jobs:
       - run: node tests/dashboard.test.cjs
       - name: Collect official data
         id: fetch
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[collect-now]')
         env:
           H2_SERVICE_KEY: ${{ secrets.H2_SERVICE_KEY }}
           SCHEDULE: ${{ github.event.schedule }}
@@ -40,7 +40,7 @@ jobs:
           python scripts/collect.py --mode "$mode" || code=$?
           echo "result=$code" >> "$GITHUB_OUTPUT"
       - name: Save snapshot and history
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[collect-now]')
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

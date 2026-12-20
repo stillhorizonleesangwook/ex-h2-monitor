@@ -6,7 +6,7 @@
 2. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 3. 공공데이터포털의 [운영정보](https://www.data.go.kr/data/15133332/openapi.do), [실시간정보](https://www.data.go.kr/data/15133338/openapi.do) 둘 다 활용신청/승인 확인.
 4. Settings → Secrets and variables → Actions → New repository secret: name `H2_SERVICE_KEY`, value 일반 인증키(Decoding). 키를 채팅, 소스, URL, 웹사이트, 작업로그에 넣지 않습니다.
-5. Actions → H2 collect and deploy → Run workflow. 최초 수동 실행은 전체 조회/가격 이력 기록. push 이벤트는 테스트와 배포만 수행.
+5. Actions → H2 collect and deploy → Run workflow. 최초 수동 실행은 전체 조회/가격 이력 기록. 일반 push 이벤트는 테스트와 배포만 수행하며, 관리자가 커밋 메시지에 `[collect-now]`를 명시하면 전체 수집을 실행합니다.
 6. Actions 실행 결과 및 Settings → Pages에서 실제 배포 주소 확인. 예상 주소: https://stillhorizonleesangwook.github.io/ex-h2-monitor/ (배포 성공 전에는 미확정).
 
 ## 데이터 수집
@@ -15,7 +15,7 @@
 - 두 엔드포인트에 서비스키를 URL 인코딩하여 서버 측 요청. 별도의 가격 API 없이 운영정보 필드 ntsl_pc 수집.
 - 07:00 KST 일별 전체 수집 및 가격이력, 09:00~18:00 KST 10분 간격 두 목록 수집(일일 최대 목표 112회); Actions 예약 지연/누락 가능. 최신 수집 기록은 docs/data/latest.json, 일별 가격 이력은 docs/data/history.json (366일 보존, 커밋 이력 별도).
 - 새 수집 실패 시 이전 정상 데이터는 JSON에 보존하되 최신 판정에서 제외. 화면은 원천시각과 수집시각 모두 최근 30분 이내인 값만 실시간 표시. 가격은 수집 후 25시간 이내이며 해당 요청 성공 때만 표시. 원천시각 미확인/미연계/모호한 매핑 값은 —로 표시. 0과 결측 구분. 압력은 TT 원천 표시이며 재고량 kg이나 안전제어 조건이 아님.
-- 수집 응답 스키마는 확인된 문서와 외부 실측 필드를 기반으로 방어적으로 작성. 유효 인증키로 실제 응답 구조 확인 전 검증 미완료.
+- 수집 응답 스키마는 확인된 문서와 외부 실측 필드를 기반으로 방어적으로 작성. 2026-12-20 최초 인증 호출 성공. 운영·실시간 API 응답 확인(매핑 승인과 별개).
 - 데이터 실패와 미등록 인증키 상태는 배포하되 Actions 결과가 실패로 기록됨. 작업에 사용한 키나 요청 URL 전체는 기록하지 않음.
 
 ## 매핑 검증
@@ -23,7 +23,7 @@ docs/data/stations.json: 한국도로공사 공개자료(2026-07-31) 39개소. I
 - `mappingApproved: false`는 모두 초기값. ID뿐 아니라 API 명칭, 방향을 비교. 특별 검토(안동, 덕유산, 안성맞춤 평택, 충주)는 주소 및 방향 검증 후 승인할 때까지 공식 값 미표시.
 - 검증 후 내부 관리대장과 대조한 건만 mappingApproved를 true로 변경. 같은 ID가 중복되면 안 됨. 공공 API의 ID 일치와 공사 관리대상 승인 별도 표기.
 - 7월 기준가는 별도 역사자료이며 최신 가격의 대체값이 아님.
-- API 원천에 운영 중/마감 외의 코드를 받는 경우 실제 코드표 확인 후 명칭 매핑 확장.
+- 사용자가 제공한 한국석유관리원 실시간 목록조회 코드표 v1.0(2024-08-22)에 따라 운영코드 10/20/30, POS코드 0/1/2/3/9 및 혼잡코드 0/1/2/3을 해석한다. 전체 운영정지·마감 우선, 운영중이면 POS 세부 상태를 표시. 알 수 없는 코드는 미확인. 압력 단위 및 소수점 환산은 코드표에 없어 미확인(원시값 표시).
 
 ## 로컬 실행·검증
 ```sh
