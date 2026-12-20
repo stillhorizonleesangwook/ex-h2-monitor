@@ -1,0 +1,70 @@
+name: H2 collect and deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/data/latest.json', 'docs/data/history.json']
+  workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * *'
+    - cron: '*/10 0-8 * * *'
+    - cron: '0 9 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: ex-h2-monitor
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    outputs:
+      collector: ${{ steps.fetch.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: node tests/dashboard.test.cjs
+      - name: Collect official data
+        id: fetch
+        if: github.event_name != 'push'
+        env:
+          H2_SERVICE_KEY: ${{ secrets.H2_SERVICE_KEY }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          mode=realtime
+          if [ "$SCHEDULE" = '0 22 * * *' ] || [ -z "$SCHEDULE" ]; then mode=full; fi
+          code=0
+          python scripts/collect.py --mode "$mode" || code=$?
+          echo "result=$code" >> "$GITHUB_OUTPUT"
+      - name: Save snapshot and history
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data/latest.json docs/data/history.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update H2 monitoring snapshot'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Record collection issue
+        if: needs.collect.outputs.collector != '' && needs.collect.outputs.collector != '0'
+        run: |
+          echo "::error::Collection not fully successful. Dashboard shows the status; check the API key and upstream."
+          exit 1

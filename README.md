@@ -1,2 +1,39 @@
-# ex-h2-monitor
-EX-H₂ Monitor — 고속도로 수소충전소 운영 현황 모니터링
+# EX-H₂ Monitor v1.0
+고속도로 수소충전소 39개소 공개자료 기반 검증용 상황판. 기존 EX-EV Monitor의 네이비/청록 UI 계열, 모바일, 인쇄, CSV, 가격 이력, 관리대상 ID 검증. 공사의 공식 운영 시스템이 아닙니다.
+
+## 설치 및 배포
+1. GitHub 계정에서 `ex-h2-monitor` 새 저장소를 생성하고 이 패키지의 **내용**을 main 브랜치에 복사/커밋합니다. 숨김 폴더 `.github/workflows` 포함. 무료 Pages를 이용하려면 공개 저장소(공개자료만)로 생성합니다. 비공개 자료는 올리지 마세요.
+2. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. 공공데이터포털의 [운영정보](https://www.data.go.kr/data/15133332/openapi.do), [실시간정보](https://www.data.go.kr/data/15133338/openapi.do) 둘 다 활용신청/승인 확인.
+4. Settings → Secrets and variables → Actions → New repository secret: name `H2_SERVICE_KEY`, value 일반 인증키(Decoding). 키를 채팅, 소스, URL, 웹사이트, 작업로그에 넣지 않습니다.
+5. Actions → H2 collect and deploy → Run workflow. 최초 수동 실행은 전체 조회/가격 이력 기록. push 이벤트는 테스트와 배포만 수행.
+6. Actions 실행 결과 및 Settings → Pages에서 실제 배포 주소 확인. 예상 주소: https://stillhorizonleesangwook.github.io/ex-h2-monitor/ (배포 성공 전에는 미확정).
+
+## 데이터 수집
+- GET https://apis.data.go.kr/B552532/h2nbiz_2/operationInfo
+- GET https://apis.data.go.kr/B552532/h2nbiz_3/currentInfo
+- 두 엔드포인트에 서비스키를 URL 인코딩하여 서버 측 요청. 별도의 가격 API 없이 운영정보 필드 ntsl_pc 수집.
+- 07:00 KST 일별 전체 수집 및 가격이력, 09:00~18:00 KST 10분 간격 두 목록 수집(일일 최대 목표 112회); Actions 예약 지연/누락 가능. 최신 수집 기록은 docs/data/latest.json, 일별 가격 이력은 docs/data/history.json (366일 보존, 커밋 이력 별도).
+- 새 수집 실패 시 이전 정상 데이터는 JSON에 보존하되 최신 판정에서 제외. 화면은 원천시각과 수집시각 모두 최근 30분 이내인 값만 실시간 표시. 가격은 수집 후 25시간 이내이며 해당 요청 성공 때만 표시. 원천시각 미확인/미연계/모호한 매핑 값은 —로 표시. 0과 결측 구분. 압력은 TT 원천 표시이며 재고량 kg이나 안전제어 조건이 아님.
+- 수집 응답 스키마는 확인된 문서와 외부 실측 필드를 기반으로 방어적으로 작성. 유효 인증키로 실제 응답 구조 확인 전 검증 미완료.
+- 데이터 실패와 미등록 인증키 상태는 배포하되 Actions 결과가 실패로 기록됨. 작업에 사용한 키나 요청 URL 전체는 기록하지 않음.
+
+## 매핑 검증
+docs/data/stations.json: 한국도로공사 공개자료(2026-07-31) 39개소. ID는 2026-12-20 사전조사에서 하잉 연계 공개 정보서비스에 나타난 후보이며 확정 코드가 아님.
+- `mappingApproved: false`는 모두 초기값. ID뿐 아니라 API 명칭, 방향을 비교. 특별 검토(안동, 덕유산, 안성맞춤 평택, 충주)는 주소 및 방향 검증 후 승인할 때까지 공식 값 미표시.
+- 검증 후 내부 관리대장과 대조한 건만 mappingApproved를 true로 변경. 같은 ID가 중복되면 안 됨. 공공 API의 ID 일치와 공사 관리대상 승인 별도 표기.
+- 7월 기준가는 별도 역사자료이며 최신 가격의 대체값이 아님.
+- API 원천에 운영 중/마감 외의 코드를 받는 경우 실제 코드표 확인 후 명칭 매핑 확장.
+
+## 로컬 실행·검증
+```sh
+python -m unittest discover -s tests
+python -m http.server 8000 --directory docs
+```
+브라우저에서 http://localhost:8000 확인. 파일 직접 더블클릭 시 브라우저 fetch 제한 가능.
+실제 API 수집은 환경변수 H2_SERVICE_KEY 등록 후 `python scripts/collect.py --mode full`. 테스트는 가상 응답만 이용하며 실제 현황으로 표시하지 않음.
+
+## 출처
+공공데이터포털: https://www.data.go.kr/data/15101920/fileData.do / https://www.data.go.kr/data/15133332/openapi.do / https://www.data.go.kr/data/15133338/openapi.do
+하잉: https://www.h2nbiz.or.kr/
+ID 후보: https://energy.statnorth.kr/oil/hydrogen (개별 충전소 공개 페이지의 식별자); 입장거봉포도 ID는 https://aird.idx.or.kr/data/15133343 에서도 확인됨.

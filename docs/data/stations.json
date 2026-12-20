@@ -1,0 +1,396 @@
+{
+  "source": "한국도로공사 공개 15101920 (2026-07-31); ID 후보: 하잉 연계 외부 공개자료 (2026-12-20 조사)",
+  "baselineDate": "2026-07-31",
+  "stations": [
+    {
+      "route": "경부선",
+      "name": "기흥",
+      "direction": "부산",
+      "id": "4146320121HS2023014",
+      "baselinePrice": 10400,
+      "alias": "기흥",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "김천",
+      "direction": "서울",
+      "id": "4715020121HS2022054",
+      "baselinePrice": 11000,
+      "alias": "김천",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "망향",
+      "direction": "부산",
+      "id": "4413320121HS2021022",
+      "baselinePrice": 10395,
+      "alias": "망향",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "신탄진",
+      "direction": "서울",
+      "id": "3023020121HS2020019",
+      "baselinePrice": 9900,
+      "alias": "신탄진",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "안성",
+      "direction": "부산",
+      "id": "4155020121HS2019003",
+      "baselinePrice": 10100,
+      "alias": "안성",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "안성",
+      "direction": "서울",
+      "id": "4155020121HS2019002",
+      "baselinePrice": 11290,
+      "alias": "안성",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "언양",
+      "direction": "서울",
+      "id": "3171020121HS2019010",
+      "baselinePrice": 9800,
+      "alias": "언양",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "입장거봉포도",
+      "direction": "서울",
+      "id": "4413320121HS2022015",
+      "baselinePrice": 10395,
+      "alias": "입장",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "청주",
+      "direction": "서울",
+      "id": "4311320121HS2023005",
+      "baselinePrice": 9700,
+      "alias": "청주",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "경부선",
+      "name": "칠곡",
+      "direction": "부산",
+      "id": "4785020121HS2022055",
+      "baselinePrice": 11000,
+      "alias": "칠곡",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "서해안선",
+      "name": "고창고인돌",
+      "direction": "서울",
+      "id": "5279020121HS2026003",
+      "baselinePrice": 10200,
+      "alias": "고창고인돌",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "서해안선",
+      "name": "대천",
+      "direction": "서울",
+      "id": "4418020121HS2022065",
+      "baselinePrice": 9900,
+      "alias": "대천",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "서해안선",
+      "name": "함평천지",
+      "direction": "목포",
+      "id": "4686020121HS2022035",
+      "baselinePrice": 9900,
+      "alias": "함평천지",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "서해안선",
+      "name": "행담도",
+      "direction": "양방향",
+      "id": "4427020121HS2024037",
+      "baselinePrice": 9900,
+      "alias": "행담도",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "서해안선",
+      "name": "화성",
+      "direction": "목포",
+      "id": "4159020121HS2022032",
+      "baselinePrice": 10395,
+      "alias": "화성",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "영동선",
+      "name": "덕평",
+      "direction": "강릉",
+      "id": "4150020121HS2024021",
+      "baselinePrice": 10950,
+      "alias": "덕평",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "영동선",
+      "name": "문막",
+      "direction": "강릉",
+      "id": "4213020121HS2021024",
+      "baselinePrice": 11000,
+      "alias": "문막",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "영동선",
+      "name": "여주",
+      "direction": "강릉",
+      "id": "4167020121HS2019004",
+      "baselinePrice": 11290,
+      "alias": "여주",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "영동선",
+      "name": "용인",
+      "direction": "인천",
+      "id": "4146120121HS2026005",
+      "baselinePrice": 10900,
+      "alias": "용인",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부내륙선",
+      "name": "문경",
+      "direction": "양평",
+      "id": "4728020121HS2025012",
+      "baselinePrice": 10900,
+      "alias": "문경",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부내륙선",
+      "name": "성주",
+      "direction": "양평",
+      "id": "4784020121HS2019011",
+      "baselinePrice": 11800,
+      "alias": "성주",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부내륙선",
+      "name": "성주",
+      "direction": "창원",
+      "id": "4784020121HS2025017",
+      "baselinePrice": 11000,
+      "alias": "성주",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부내륙선",
+      "name": "충주",
+      "direction": "창원",
+      "id": "4313020121HS2025007",
+      "baselinePrice": 9900,
+      "alias": "충주",
+      "review": "하잉 방향 생략",
+      "mappingApproved": false
+    },
+    {
+      "route": "평택제천선",
+      "name": "안성맞춤",
+      "direction": "제천",
+      "id": "4155020121HS2023010",
+      "baselinePrice": 9700,
+      "alias": "안성맞춤",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "평택제천선",
+      "name": "안성맞춤",
+      "direction": "평택",
+      "id": "4155020121HS2025030",
+      "baselinePrice": 9900,
+      "alias": "안성맞춤",
+      "review": "평택 방향 주소 확인",
+      "mappingApproved": false
+    },
+    {
+      "route": "평택제천선",
+      "name": "평택",
+      "direction": "양방향",
+      "id": "4122020121HS2023032",
+      "baselinePrice": 10000,
+      "alias": "평택",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부선",
+      "name": "음성",
+      "direction": "남이",
+      "id": "4377020121HS2021005",
+      "baselinePrice": 11000,
+      "alias": "음성",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부선",
+      "name": "음성",
+      "direction": "하남",
+      "id": "4377020121HS2022029",
+      "baselinePrice": 10395,
+      "alias": "음성",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중부선",
+      "name": "하남드림",
+      "direction": "양방향",
+      "id": "4145020121HS2019015",
+      "baselinePrice": 10620,
+      "alias": "하남드림",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "중앙선",
+      "name": "안동",
+      "direction": "춘천",
+      "id": "3171020121HS2022063",
+      "baselinePrice": 11500,
+      "alias": "안동",
+      "review": "지역코드와 소재지 검증",
+      "mappingApproved": false
+    },
+    {
+      "route": "중앙선",
+      "name": "춘천",
+      "direction": "부산",
+      "id": "4211020121HS2020020",
+      "baselinePrice": 11000,
+      "alias": "춘천",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "남해선",
+      "name": "장흥정남진",
+      "direction": "양방향",
+      "id": "4680020121HS2024017",
+      "baselinePrice": 9900,
+      "alias": "장흥정남진",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "남해선",
+      "name": "함안",
+      "direction": "부산",
+      "id": "4873020121HS2019016",
+      "baselinePrice": 10620,
+      "alias": "함안",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "서울양양선",
+      "name": "내린천",
+      "direction": "양양",
+      "id": "4281020121HS2022022",
+      "baselinePrice": 11000,
+      "alias": "내린천",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "대전통영선",
+      "name": "덕유산",
+      "direction": "대전",
+      "id": "4573020121HS2022040",
+      "baselinePrice": 9300,
+      "alias": "덕유산",
+      "review": "대전/하남 방향 표기 차이",
+      "mappingApproved": false
+    },
+    {
+      "route": "동해선",
+      "name": "동해",
+      "direction": "삼척",
+      "id": "4217020121HS2022039",
+      "baselinePrice": 10500,
+      "alias": "동해",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "호남선",
+      "name": "백양사",
+      "direction": "천안",
+      "id": "4688020121HS2019008",
+      "baselinePrice": 9200,
+      "alias": "백양사",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "당진영덕선",
+      "name": "속리산",
+      "direction": "청주",
+      "id": "4372020121HS2022018",
+      "baselinePrice": 9900,
+      "alias": "속리산",
+      "review": "",
+      "mappingApproved": false
+    },
+    {
+      "route": "순천완주선",
+      "name": "오수",
+      "direction": "완주",
+      "id": "4575020121HS2022041",
+      "baselinePrice": 9800,
+      "alias": "오수",
+      "review": "",
+      "mappingApproved": false
+    }
+  ]
+}
