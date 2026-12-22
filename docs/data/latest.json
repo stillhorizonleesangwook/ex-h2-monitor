@@ -2,9 +2,9 @@
   "version": "1.0",
   "codebookVersion": "2024-08-22",
   "state": "ok",
-  "attemptAt": "2026-12-22T14:20:11+09:00",
-  "operationAt": "2026-12-22T14:20:11+09:00",
-  "realtimeAt": "2026-12-22T14:20:11+09:00",
+  "attemptAt": "2026-12-22T15:09:04+09:00",
+  "operationAt": "2026-12-22T15:09:04+09:00",
+  "realtimeAt": "2026-12-22T15:09:04+09:00",
   "errors": [],
   "operationOk": true,
   "realtimeOk": true,
@@ -17,16 +17,16 @@
       "officialMatch": true,
       "price": 10400,
       "status": "영업마감",
-      "pressure": 1154,
+      "pressure": 1158,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "2",
       "congestionCode": "4",
       "address": "경기 용인시 기흥구 공세로 173",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4715020121HS2022054",
@@ -36,16 +36,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업중",
-      "pressure": 1690,
+      "pressure": 1670,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "경북 김천시 농소면 경부고속도로 194",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4413320121HS2021022",
@@ -55,16 +55,16 @@
       "officialMatch": true,
       "price": 10395,
       "status": "영업중",
-      "pressure": 776,
+      "pressure": 769,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "충남 천안시 서북구 성거읍 돌다리길 23-37",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "3023020121HS2020019",
@@ -73,17 +73,17 @@
       "rtMatch": true,
       "officialMatch": true,
       "price": 11000,
-      "status": "영업마감",
-      "pressure": 1700,
+      "status": "영업중",
+      "pressure": 1550,
       "waiting": 0,
-      "congestion": null,
-      "operCode": "20",
-      "posCode": "3",
-      "congestionCode": "4",
+      "congestion": "여유",
+      "operCode": "30",
+      "posCode": "0",
+      "congestionCode": "1",
       "address": "대전 대덕구 산업단지로 27",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4155020121HS2019003",
@@ -93,16 +93,16 @@
       "officialMatch": true,
       "price": 10100,
       "status": "영업마감",
-      "pressure": 610,
+      "pressure": 600,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "3",
       "congestionCode": "4",
       "address": "경기 안성시 원곡면 경부고속도로 365",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4155020121HS2019002",
@@ -111,17 +111,17 @@
       "rtMatch": true,
       "officialMatch": true,
       "price": 11290,
-      "status": "영업중",
-      "pressure": 920,
-      "waiting": 1,
-      "congestion": "여유",
-      "operCode": "30",
-      "posCode": "0",
-      "congestionCode": "1",
+      "status": "영업마감",
+      "pressure": 860,
+      "waiting": 0,
+      "congestion": null,
+      "operCode": "20",
+      "posCode": "2",
+      "congestionCode": "4",
       "address": "경기도 안성시 경부고속도로 365",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "3171020121HS2019010",
@@ -131,16 +131,16 @@
       "officialMatch": true,
       "price": 9800,
       "status": "영업중",
-      "pressure": 1770,
+      "pressure": 1780,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "울산 울주군 언양읍 경부고속도로 44",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4413320121HS2022015",
@@ -150,16 +150,16 @@
       "officialMatch": true,
       "price": 10395,
       "status": "영업마감",
-      "pressure": 356,
+      "pressure": 357,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "3",
       "congestionCode": "4",
       "address": "충남 천안시 서북구 입장면 연곡길 407",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4311320121HS2023005",
@@ -169,16 +169,16 @@
       "officialMatch": true,
       "price": 9700,
       "status": "영업중",
-      "pressure": 1259,
+      "pressure": 1262,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "충북 청주시 흥덕구 옥산면 경부고속도로 318",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4785020121HS2022055",
@@ -195,9 +195,9 @@
       "posCode": "1",
       "congestionCode": "4",
       "address": "경북 칠곡군 왜관읍 경부고속도로 159",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "5279020121HS2026003",
@@ -207,16 +207,16 @@
       "officialMatch": true,
       "price": 10200,
       "status": "영업중",
-      "pressure": 820,
+      "pressure": 810,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "전북특별자치도 고창군 신림면 서해안고속도로 80-1",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4418020121HS2022065",
@@ -233,9 +233,9 @@
       "posCode": "0",
       "congestionCode": "1",
       "address": "충남 보령시 주교면 서해안고속도로 200",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4686020121HS2022035",
@@ -245,16 +245,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업중",
-      "pressure": 1562,
+      "pressure": 1565,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "전남 함평군 함평읍 서해안고속도로 31-1",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4427020121HS2024037",
@@ -264,16 +264,16 @@
       "officialMatch": true,
       "price": 9900,
       "status": "영업마감",
-      "pressure": 606,
+      "pressure": 607,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "1",
       "congestionCode": "4",
       "address": "충남 당진시 신평면 서해안고속도로 275",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4159020121HS2022032",
@@ -283,16 +283,16 @@
       "officialMatch": true,
       "price": 10395,
       "status": "영업마감",
-      "pressure": 347,
+      "pressure": 348,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "3",
       "congestionCode": "4",
       "address": "경기 화성시 만세구 팔탄면 서해안고속도로 301",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4150020121HS2024021",
@@ -309,9 +309,9 @@
       "posCode": "3",
       "congestionCode": "4",
       "address": "경기 이천시 호법면 단천리 4-2",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4213020121HS2021024",
@@ -321,16 +321,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업마감",
-      "pressure": 603,
+      "pressure": 600,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "1",
       "congestionCode": "4",
       "address": "강원특별자치도 원주시 원문로 1234 문막하행휴게소",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4167020121HS2019004",
@@ -347,9 +347,9 @@
       "posCode": "1",
       "congestionCode": "4",
       "address": "경기 여주시 가남읍 여주남로 722",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4146120121HS2026005",
@@ -358,17 +358,17 @@
       "rtMatch": true,
       "officialMatch": true,
       "price": 10900,
-      "status": "영업중",
-      "pressure": 680,
-      "waiting": 1,
-      "congestion": "여유",
-      "operCode": "30",
-      "posCode": "0",
-      "congestionCode": "1",
+      "status": "영업마감",
+      "pressure": 640,
+      "waiting": 0,
+      "congestion": null,
+      "operCode": "20",
+      "posCode": "3",
+      "congestionCode": "4",
       "address": "경기 용인시 처인구 주북로 66-14",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4728020121HS2025012",
@@ -378,16 +378,16 @@
       "officialMatch": true,
       "price": 10900,
       "status": "영업중",
-      "pressure": 1145,
+      "pressure": 1097,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "경북 문경시 중부내륙고속도로 174-1",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4784020121HS2019011",
@@ -397,16 +397,16 @@
       "officialMatch": true,
       "price": 11800,
       "status": "영업중",
-      "pressure": 990,
-      "waiting": 1,
+      "pressure": 960,
+      "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "경북 성주군 초전면 중부내륙고속도로 98",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4784020121HS2025017",
@@ -416,16 +416,16 @@
       "officialMatch": true,
       "price": 11800,
       "status": "영업중",
-      "pressure": 1280,
+      "pressure": 1240,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "경북 성주군 초전면 중부내륙고속도로 97",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4313020121HS2025007",
@@ -454,16 +454,16 @@
       "officialMatch": true,
       "price": 9700,
       "status": "영업마감",
-      "pressure": 606,
+      "pressure": 605,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "3",
       "congestionCode": "4",
       "address": "경기 안성시 서운면 평택제천고속도로 40",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4155020121HS2025030",
@@ -492,16 +492,16 @@
       "officialMatch": true,
       "price": 10000,
       "status": "영업마감",
-      "pressure": 571,
+      "pressure": 572,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "3",
       "congestionCode": "4",
       "address": "경기 평택시 청북읍 평택제천고속도로 6",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4377020121HS2021005",
@@ -511,16 +511,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업중",
-      "pressure": 560,
+      "pressure": 530,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "충청북도 음성군 중부고속도로 51 음성휴게소 하 주유소",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4377020121HS2022029",
@@ -530,16 +530,16 @@
       "officialMatch": true,
       "price": 10395,
       "status": "영업마감",
-      "pressure": 307,
+      "pressure": 308,
       "waiting": 0,
       "congestion": null,
       "operCode": "20",
       "posCode": "3",
       "congestionCode": "4",
       "address": "충북 음성군 삼성면 중부고속도로 52",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4145020121HS2019015",
@@ -556,9 +556,9 @@
       "posCode": "1",
       "congestionCode": "4",
       "address": "경기 하남시 중부고속도로 117-2",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "3171020121HS2022063",
@@ -594,9 +594,9 @@
       "posCode": "1",
       "congestionCode": "4",
       "address": "강원특별자치도 춘천시 동내면 영서로 1432",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4680020121HS2024017",
@@ -606,16 +606,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업중",
-      "pressure": 1610,
+      "pressure": 1620,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "전남 장흥군 부산면 남해고속도로 41",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4873020121HS2019016",
@@ -625,16 +625,16 @@
       "officialMatch": true,
       "price": 10620,
       "status": "영업중",
-      "pressure": 1600,
+      "pressure": 1580,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "경남 함안군 군북면 현포로 205",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4281020121HS2022022",
@@ -644,16 +644,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업중",
-      "pressure": 1432,
+      "pressure": 1404,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "강원특별자치도 인제군 상남면 서울양양고속도로 117",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4573020121HS2022040",
@@ -689,9 +689,9 @@
       "posCode": "1",
       "congestionCode": "4",
       "address": "강원특별자치도 동해시 동해대로 6427",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4688020121HS2019008",
@@ -701,16 +701,16 @@
       "officialMatch": true,
       "price": 9200,
       "status": "영업중",
-      "pressure": 860,
+      "pressure": 840,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "전남 장성군 북일면 호남고속도로 108",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4372020121HS2022018",
@@ -720,16 +720,16 @@
       "officialMatch": true,
       "price": 11000,
       "status": "영업중",
-      "pressure": 1171,
+      "pressure": 1155,
       "waiting": 0,
       "congestion": "여유",
       "operCode": "30",
       "posCode": "0",
       "congestionCode": "1",
       "address": "충북 보은군 마로면 적암길 56-18",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     },
     {
       "id": "4575020121HS2022041",
@@ -746,9 +746,9 @@
       "posCode": "2",
       "congestionCode": "4",
       "address": "전북 임실군 오수면 순천완주고속도로 74",
-      "priceAt": "2026-12-22T14:20:11+09:00",
-      "statusAt": "2026-12-22T14:20:11+09:00",
-      "sourceAt": "2026-12-22T14:18:10+09:00"
+      "priceAt": "2026-12-22T15:09:04+09:00",
+      "statusAt": "2026-12-22T15:09:04+09:00",
+      "sourceAt": "2026-12-22T15:08:10+09:00"
     }
   ],
   "nationalAverage": 10646.81,
