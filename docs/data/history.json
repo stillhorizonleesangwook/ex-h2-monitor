@@ -30,5 +30,13 @@
     "candidateCount": 35,
     "nationalAverage": 10646.81,
     "nationalCount": 251
+  },
+  {
+    "date": "2026-12-24",
+    "collectedAt": "2026-12-24T07:29:26+09:00",
+    "candidateAverage": 10615.71,
+    "candidateCount": 35,
+    "nationalAverage": 10646.81,
+    "nationalCount": 251
   }
 ]
