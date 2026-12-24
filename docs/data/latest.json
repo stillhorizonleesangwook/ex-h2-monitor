@@ -1,13 +1,16 @@
 {
   "version": "1.0",
   "codebookVersion": "2024-08-22",
-  "state": "ok",
-  "attemptAt": "2026-12-24T18:44:15+09:00",
+  "state": "failed",
+  "attemptAt": "2026-12-25T07:29:15+09:00",
   "operationAt": "2026-12-24T18:44:15+09:00",
   "realtimeAt": "2026-12-24T18:44:15+09:00",
-  "errors": [],
-  "operationOk": true,
-  "realtimeOk": true,
+  "errors": [
+    "operation: URLError",
+    "realtime: URLError"
+  ],
+  "operationOk": false,
+  "realtimeOk": false,
   "rows": [
     {
       "id": "4146320121HS2023014",
@@ -753,6 +756,6 @@
   ],
   "nationalAverage": 10634.94,
   "nationalPriceCount": 251,
-  "operationCount": 251,
-  "realtimeCount": 250
+  "operationCount": null,
+  "realtimeCount": null
 }
