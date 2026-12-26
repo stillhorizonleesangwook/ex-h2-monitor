@@ -18,6 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       collector: ${{ steps.fetch.outputs.result }}
     steps:
@@ -39,6 +40,8 @@ jobs:
           code=0
           python scripts/collect.py --mode "$mode" || code=$?
           echo "result=$code" >> "$GITHUB_OUTPUT"
+          echo "Collector exit code: $code (0=complete, 1=partial/failed, 2=missing key, 3+=internal error)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -gt 2 ]; then exit "$code"; fi
       - name: Save snapshot and history
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[collect-now]')
         run: |
@@ -63,8 +66,14 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Record collection issue
-        if: needs.collect.outputs.collector != '' && needs.collect.outputs.collector != '0'
+  collection_status:
+    name: API collection issue
+    needs: [collect, deploy]
+    if: needs.collect.outputs.collector != '' && needs.collect.outputs.collector != '0'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Notify collection issue after successful deployment
         run: |
-          echo "::error::Collection not fully successful. Dashboard shows the status; check the API key and upstream."
+          echo "::error::API collection incomplete; Pages deployment succeeded. Check endpoint diagnostics in latest.json."
           exit 1

@@ -15,5 +15,12 @@ setImmediate(()=>{
  ids.get('query').value='안성';vm.runInContext('renderTable()',scope);assert.equal(ids.get('rows').children.length,2);
  assert.match(ids.get('chart').textContent,/첫 정상 수집/);
  assert.match(ids.get('systemDetails').textContent,/unverified/);
- console.log('Dashboard initial render, unknown state, route/search filter and empty history fixtures passed');
+ vm.runInContext(`$('route').value='';$('query').value='';snapshot={version:'1.0',collectorVersion:'1.1',state:'ok',attemptAt:new Date(Date.now()-3600000).toISOString(),realtimeAt:new Date(Date.now()-3600000).toISOString(),operationOk:true,realtimeOk:true,rows:[],diagnostics:{operation:{ok:true,attempts:[{result:'timeout'},{result:'ok'}],elapsedMs:37000}},consecutiveFailures:0};render()`,scope);
+ assert.match(ids.get('notice').textContent,/갱신 지연/);
+ assert.match(ids.get('systemDetails').textContent,/2회 시도/);
+ assert.match(ids.get('systemDetails').textContent,/timeout → ok/);
+ vm.runInContext(`snapshot={...snapshot,state:'failed',attemptAt:new Date().toISOString(),operationOk:false,realtimeOk:false,consecutiveFailures:2};render()`,scope);
+ assert.match(ids.get('notice').textContent,/수집 실패/);
+ assert.match(ids.get('systemDetails').textContent,/연속 수집 장애2회/);
+ console.log('Dashboard initial render, filters, missing history, delay, retry diagnosis and failure fixtures passed');
 });

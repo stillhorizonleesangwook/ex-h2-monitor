@@ -1,4 +1,5 @@
-import unittest, json, sys
+import unittest, json, sys, socket, ssl, urllib.error, tempfile, os
+from unittest.mock import Mock, patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import collect as c
@@ -46,4 +47,47 @@ class TestCollector(unittest.TestCase):
   self.assertEqual(len(m),39);self.assertEqual(len(set(s['id'] for s in m)),39)
   self.assertTrue(all(not s['mappingApproved'] for s in m))
   self.assertAlmostEqual(sum(s['baselinePrice'] for s in m)/39,10419.23077,places=4)
+class TestResilience(unittest.TestCase):
+ def test_retry_and_safe_logs(self):
+  request=Mock(side_effect=[urllib.error.URLError(TimeoutError('secret-marker')),urllib.error.URLError(socket.gaierror(socket.EAI_AGAIN,'secret-marker')),{'X1':OP}])
+  sleep=Mock()
+  with patch('builtins.print') as log:
+   rows,d=c.collect_endpoint('operation','secret-marker',request,sleep)
+  self.assertEqual(rows,{'X1':OP});self.assertTrue(d['ok'])
+  self.assertEqual([a['result'] for a in d['attempts']],['timeout','dns','ok'])
+  self.assertEqual([x.args[0] for x in sleep.call_args_list],[3,10])
+  self.assertNotIn('secret-marker',repr(d)+repr(log.call_args_list))
+ def test_no_retry_on_permanent_errors(self):
+  for exc,code in [(urllib.error.HTTPError('https://secret-marker',403,'secret-marker',None,None),'HTTP_403'),(urllib.error.HTTPError('https://secret-marker',429,'limit',None,None),'HTTP_429'),(ValueError('secret-marker'),'invalid_response'),(urllib.error.URLError(ssl.SSLError('secret-marker')),'tls')]:
+   request=Mock(side_effect=exc);sleep=Mock()
+   rows,d=c.collect_endpoint('operation','secret-marker',request,sleep)
+   self.assertIsNone(rows);self.assertFalse(d['ok']);self.assertEqual(request.call_count,1);sleep.assert_not_called()
+   self.assertEqual(d['attempts'][0]['result'],code);self.assertNotIn('secret-marker',str(d))
+ def test_retry_exhausted(self):
+  request=Mock(side_effect=urllib.error.URLError(TimeoutError()))
+  rows,d=c.collect_endpoint('realtime','key',request,Mock())
+  self.assertIsNone(rows);self.assertEqual(len(d['attempts']),3);self.assertFalse(d['ok'])
+ def test_real_price_history_first_valid_only(self):
+  rows=[{'price':11290,'priceAt':TS},{'price':9999,'priceAt':'2026-12-19T12:00:00+09:00'}]
+  current={'operationOk':True,'nationalPriceCount':1,'nationalAverage':11290}
+  h=c.update_history([],rows,current,TS,'realtime')
+  self.assertEqual(h[0]['candidateCount'],1);self.assertEqual(h[0]['candidateAverage'],11290)
+  self.assertEqual(c.update_history(h,rows,current,TS,'full'),h)
+  self.assertEqual(c.update_history([],rows,{**current,'operationOk':False},TS,'realtime'),[])
+ def test_full_partial_failed_and_missing_key(self):
+  with tempfile.TemporaryDirectory() as tmp, patch.object(c,'ROOT',Path(tmp)), patch.object(c,'now',return_value=TS), patch.object(sys,'argv',['collect.py','--mode','realtime']):
+   c.write('stations.json',{'stations':[S]});c.write('latest.json',{'version':'1.0','rows':[]});c.write('history.json',[])
+   def result(value):
+    return value,{'ok':value is not None,'attempts':[{'result':'ok' if value else 'timeout'}],'elapsedMs':0}
+   with patch.dict(os.environ,{'H2_SERVICE_KEY':'test-only'}), patch.object(c,'collect_endpoint',side_effect=[result({'X1':OP}),result({'X1':RT}),result({'X1':OP}),result(None),result(None),result(None)]):
+    self.assertEqual(c.main(),0)
+    self.assertEqual(c.read('latest.json')['consecutiveFailures'],0)
+    self.assertEqual(c.main(),1)
+    partial=c.read('latest.json');self.assertEqual(partial['state'],'partial');self.assertEqual(partial['consecutiveFailures'],1);self.assertFalse(partial['realtimeOk'])
+    self.assertEqual(c.main(),1)
+    failed=c.read('latest.json');self.assertEqual(failed['state'],'failed');self.assertEqual(failed['rows'][0]['price'],11290);self.assertEqual(failed['consecutiveFailures'],2);self.assertEqual(failed['lastCompleteAt'],TS)
+    self.assertEqual(len(c.read('history.json')),1)
+   with patch.dict(os.environ,{'H2_SERVICE_KEY':''}), patch.object(c,'collect_endpoint') as request:
+    self.assertEqual(c.main(),2);request.assert_not_called()
+    self.assertEqual(c.read('latest.json')['state'],'missing_key')
 if __name__=='__main__': unittest.main()

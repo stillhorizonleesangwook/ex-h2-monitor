@@ -1,5 +1,5 @@
 """Collect official Hying API snapshots. Never print URLs or secrets."""
-import argparse, datetime as dt, json, os, re, sys, urllib.parse, urllib.request
+import argparse, datetime as dt, json, os, re, sys, time, socket, ssl, http.client, errno, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'docs'/'data'
 KST=dt.timezone(dt.timedelta(hours=9))
@@ -38,10 +38,57 @@ def fields(obj):
  # Reject explicit partial/paginated responses; this endpoint is documented as a list.
  if isinstance(body,dict) and body.get('totalCount') is not None and int(body['totalCount'])!=len(rows): raise ValueError('partial response')
  return {i:r for i,r in zip(ids,rows)}
+COLLECTOR_VERSION='1.1'
+TIMEOUT=30
+RETRY_DELAYS=(3,10)
+
 def fetch(kind,key):
  url=ENDPOINTS[kind]+'?'+urllib.parse.urlencode({'serviceKey':key})
- with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept':'application/json','User-Agent':'EX-H2-Monitor/1.0'}),timeout=40) as res:
+ with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept':'application/json','User-Agent':'EX-H2-Monitor/1.1'}),timeout=TIMEOUT) as res:
   return fields(json.loads(res.read()))
+def classify_error(exc):
+ """Return a fixed safe code and retry decision; never include exception text or request URL."""
+ if isinstance(exc,urllib.error.HTTPError):
+  code=exc.code
+  return 'HTTP_'+str(code), code in (408,500,502,503,504)
+ reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+ if isinstance(reason,(TimeoutError,socket.timeout)): return 'timeout',True
+ if isinstance(reason,socket.gaierror): return 'dns',reason.errno==socket.EAI_AGAIN
+ if isinstance(reason,ssl.SSLError): return 'tls',False
+ if isinstance(reason,(ConnectionError,http.client.RemoteDisconnected,http.client.IncompleteRead)): return 'connection',True
+ if isinstance(reason,OSError) and reason.errno in (errno.ETIMEDOUT,errno.ECONNRESET,errno.ECONNREFUSED,errno.ENETUNREACH,errno.EHOSTUNREACH,errno.EPIPE): return 'network',True
+ if isinstance(exc,urllib.error.URLError): return 'url_error',True
+ if isinstance(exc,(ValueError,TypeError)): return 'invalid_response',False
+ return 'unexpected_error',False
+
+def collect_endpoint(kind,key,request=fetch,sleep=time.sleep,clock=time.monotonic):
+ attempts=[]; started=clock()
+ for i in range(len(RETRY_DELAYS)+1):
+  begin=clock()
+  try:
+   rows=request(kind,key)
+   attempts.append({'attempt':i+1,'result':'ok','durationMs':round((clock()-begin)*1000)})
+   result={'ok':True,'attempts':attempts,'elapsedMs':round((clock()-started)*1000),'rows':len(rows)}
+   print(f'{kind}: success after {i+1} attempt(s), {len(rows)} rows, {result["elapsedMs"]} ms')
+   return rows,result
+  except Exception as exc:
+   code,retry=classify_error(exc)
+   attempts.append({'attempt':i+1,'result':code,'durationMs':round((clock()-begin)*1000)})
+   print(f'{kind}: attempt {i+1} failed ({code}), {attempts[-1]["durationMs"]} ms')
+   if not retry or i==len(RETRY_DELAYS): break
+   sleep(RETRY_DELAYS[i])
+ return None,{'ok':False,'attempts':attempts,'elapsedMs':round((clock()-started)*1000),'rows':0}
+
+def update_history(hist,rows,current,ts,mode):
+ """Keep one real first valid price observation per KST day; no carried-over values."""
+ if not current.get('operationOk') or not current.get('nationalPriceCount'): return hist
+ day=ts[:10]
+ if any(r['date']==day and r.get('nationalCount',0)>0 for r in hist): return hist
+ ps=[r['price'] for r in rows if r.get('priceAt')==ts and r.get('price') is not None]
+ hist=[r for r in hist if r['date']!=day]
+ hist.append({'date':day,'collectedAt':ts,'candidateAverage':round(sum(ps)/len(ps),2) if ps else None,'candidateCount':len(ps),'nationalAverage':current['nationalAverage'],'nationalCount':current['nationalPriceCount'],'collectionMode':mode})
+ return sorted(hist,key=lambda r:r['date'])[-366:]
+
 def number(v, minimum=0, maximum=None):
  if v is None or isinstance(v,bool): return None
  try:
@@ -109,21 +156,24 @@ def main():
  old=read('latest.json'); stations=read('stations.json')['stations']; ts=now()
  key=os.environ.get('H2_SERVICE_KEY','').strip()
  if not key:
-  old.update(state='missing_key',attemptAt=ts,operationOk=False,realtimeOk=False,errors=['H2_SERVICE_KEY 미등록']);write('latest.json',old);return 2
+  if old.get('state')=='ok': old['lastCompleteAt']=old.get('attemptAt')
+  old.update(collectorVersion=COLLECTOR_VERSION,state='missing_key',attemptAt=ts,operationOk=False,realtimeOk=False,operationCount=None,realtimeCount=None,diagnostics={},consecutiveFailures=old.get('consecutiveFailures',0)+1,errors=['H2_SERVICE_KEY 미등록']);write('latest.json',old);return 2
  # Always collect both lists for consistent candidate validation and price freshness.
- errors=[]; data={}
+ errors=[]; data={}; diagnostics={}
  for kind in ENDPOINTS:
-  try: data[kind]=fetch(kind,key)
-  except Exception as e: errors.append(kind+': '+type(e).__name__); data[kind]=None
+  data[kind],diagnostics[kind]=collect_endpoint(kind,key)
+  if data[kind] is None: errors.append(kind+': '+diagnostics[kind]['attempts'][-1]['result'])
  op=data['operation'];rt=data['realtime'];rows=merge(stations,op or {},rt or {},old,op is not None,rt is not None,ts)
  prices=[number(r.get('ntsl_pc'),1) for r in (op or {}).values()];prices=[p for p in prices if p is not None]
- current={'version':'1.0','codebookVersion':CODEBOOK_VERSION,'state':'ok' if not errors else 'partial' if op or rt else 'failed','attemptAt':ts,'operationAt':ts if op else old.get('operationAt'),'realtimeAt':ts if rt else old.get('realtimeAt'),'errors':errors,'operationOk':op is not None,'realtimeOk':rt is not None,'rows':rows,'nationalAverage':round(sum(prices)/len(prices),2) if prices else old.get('nationalAverage'),'nationalPriceCount':len(prices) if prices else old.get('nationalPriceCount'),'operationCount':len(op) if op else None,'realtimeCount':len(rt) if rt else None}
+ current={'version':'1.0','collectorVersion':COLLECTOR_VERSION,'codebookVersion':CODEBOOK_VERSION,'state':'ok' if not errors else 'partial' if op or rt else 'failed','attemptAt':ts,'operationAt':ts if op else old.get('operationAt'),'realtimeAt':ts if rt else old.get('realtimeAt'),'errors':errors,'diagnostics':diagnostics,'consecutiveFailures':old.get('consecutiveFailures',0)+1 if errors else 0,'lastCompleteAt':old.get('lastCompleteAt') or (old.get('attemptAt') if old.get('state')=='ok' else None) if errors else ts,'operationOk':op is not None,'realtimeOk':rt is not None,'rows':rows,'nationalAverage':round(sum(prices)/len(prices),2) if prices else (None if op is not None else old.get('nationalAverage')),'nationalPriceCount':len(prices) if op is not None else old.get('nationalPriceCount'),'operationCount':len(op) if op else None,'realtimeCount':len(rt) if rt else None}
+ hist=read('history.json')
+ corrected=update_history(hist,rows,current,ts,args.mode)
+ if corrected!=hist: write('history.json',corrected)
  write('latest.json',current)
- if op and args.mode=='full':
-  hist=read('history.json'); ps=[r['price'] for r in rows if r['priceAt']==ts and r['price'] is not None]
-  day=ts[:10];hist=[r for r in hist if r['date']!=day]
-  hist.append({'date':day,'collectedAt':ts,'candidateAverage':round(sum(ps)/len(ps),2) if ps else None,'candidateCount':len(ps),'nationalAverage':current['nationalAverage'],'nationalCount':len(prices)})
-  write('history.json',sorted(hist,key=lambda r:r['date'])[-366:])
  print('operation rows:',len(op or {}),'realtime rows:',len(rt or {}),'errors:',len(errors))
  return 1 if errors else 0
-if __name__=='__main__': sys.exit(main())
+if __name__=='__main__':
+ try: sys.exit(main())
+ except Exception:
+  print('Collector internal error; snapshot not safe to deploy.',file=sys.stderr)
+  sys.exit(3)
