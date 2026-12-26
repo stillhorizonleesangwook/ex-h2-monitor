@@ -1,13 +1,65 @@
 {
   "version": "1.0",
+  "collectorVersion": "1.1",
   "codebookVersion": "2024-08-22",
-  "state": "ok",
-  "attemptAt": "2026-12-26T07:29:40+09:00",
+  "state": "failed",
+  "attemptAt": "2026-12-26T10:35:18+09:00",
   "operationAt": "2026-12-26T07:29:40+09:00",
   "realtimeAt": "2026-12-26T07:29:40+09:00",
-  "errors": [],
-  "operationOk": true,
-  "realtimeOk": true,
+  "errors": [
+    "operation: timeout",
+    "realtime: timeout"
+  ],
+  "diagnostics": {
+    "operation": {
+      "ok": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "result": "timeout",
+          "durationMs": 30108
+        },
+        {
+          "attempt": 2,
+          "result": "timeout",
+          "durationMs": 30004
+        },
+        {
+          "attempt": 3,
+          "result": "timeout",
+          "durationMs": 30031
+        }
+      ],
+      "elapsedMs": 103144,
+      "rows": 0
+    },
+    "realtime": {
+      "ok": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "result": "timeout",
+          "durationMs": 30031
+        },
+        {
+          "attempt": 2,
+          "result": "timeout",
+          "durationMs": 30031
+        },
+        {
+          "attempt": 3,
+          "result": "timeout",
+          "durationMs": 30033
+        }
+      ],
+      "elapsedMs": 103096,
+      "rows": 0
+    }
+  },
+  "consecutiveFailures": 1,
+  "lastCompleteAt": "2026-12-26T07:29:40+09:00",
+  "operationOk": false,
+  "realtimeOk": false,
   "rows": [
     {
       "id": "4146320121HS2023014",
@@ -753,6 +805,6 @@
   ],
   "nationalAverage": 10634.94,
   "nationalPriceCount": 251,
-  "operationCount": 251,
-  "realtimeCount": 250
+  "operationCount": null,
+  "realtimeCount": null
 }
