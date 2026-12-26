@@ -5,8 +5,8 @@ on:
     paths-ignore: ['docs/data/latest.json', 'docs/data/history.json']
   workflow_dispatch:
   schedule:
-    - cron: '0 22 * * *'
-    - cron: '*/10 0-8 * * *'
+    # UTC 00:00–09:00 = KST 09:00–18:00; 18:00 is included.
+    - cron: '0,10,20,30,40,50 0-8 * * *'
     - cron: '0 9 * * *'
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           mode=realtime
-          if [ "$SCHEDULE" = '0 22 * * *' ] || [ -z "$SCHEDULE" ]; then mode=full; fi
+          if [ -z "$SCHEDULE" ]; then mode=full; fi
           code=0
           python scripts/collect.py --mode "$mode" || code=$?
           echo "result=$code" >> "$GITHUB_OUTPUT"
