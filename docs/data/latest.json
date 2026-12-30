@@ -2,51 +2,64 @@
   "version": "1.0",
   "collectorVersion": "1.1",
   "codebookVersion": "2024-08-22",
-  "state": "ok",
-  "attemptAt": "2026-12-30T13:11:56+09:00",
+  "state": "failed",
+  "attemptAt": "2026-12-30T20:55:30+09:00",
   "operationAt": "2026-12-30T13:11:56+09:00",
   "realtimeAt": "2026-12-30T13:11:56+09:00",
-  "errors": [],
+  "errors": [
+    "operation: timeout",
+    "realtime: timeout"
+  ],
   "diagnostics": {
     "operation": {
-      "ok": true,
+      "ok": false,
       "attempts": [
         {
           "attempt": 1,
           "result": "timeout",
-          "durationMs": 30630
+          "durationMs": 30395
         },
         {
           "attempt": 2,
           "result": "timeout",
-          "durationMs": 30212
+          "durationMs": 30004
         },
         {
           "attempt": 3,
-          "result": "ok",
-          "durationMs": 9123
+          "result": "timeout",
+          "durationMs": 30144
         }
       ],
-      "elapsedMs": 82964,
-      "rows": 251
+      "elapsedMs": 103543,
+      "rows": 0
     },
     "realtime": {
-      "ok": true,
+      "ok": false,
       "attempts": [
         {
           "attempt": 1,
-          "result": "ok",
-          "durationMs": 1749
+          "result": "timeout",
+          "durationMs": 30031
+        },
+        {
+          "attempt": 2,
+          "result": "timeout",
+          "durationMs": 30031
+        },
+        {
+          "attempt": 3,
+          "result": "timeout",
+          "durationMs": 30015
         }
       ],
-      "elapsedMs": 1749,
-      "rows": 250
+      "elapsedMs": 103078,
+      "rows": 0
     }
   },
-  "consecutiveFailures": 0,
+  "consecutiveFailures": 1,
   "lastCompleteAt": "2026-12-30T13:11:56+09:00",
-  "operationOk": true,
-  "realtimeOk": true,
+  "operationOk": false,
+  "realtimeOk": false,
   "rows": [
     {
       "id": "4146320121HS2023014",
@@ -792,6 +805,6 @@
   ],
   "nationalAverage": 10634.94,
   "nationalPriceCount": 251,
-  "operationCount": 251,
-  "realtimeCount": 250
+  "operationCount": null,
+  "realtimeCount": null
 }
