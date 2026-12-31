@@ -92,5 +92,14 @@
     "nationalAverage": 10634.94,
     "nationalCount": 251,
     "collectionMode": "realtime"
+  },
+  {
+    "date": "2026-12-31",
+    "collectedAt": "2026-12-31T13:23:02+09:00",
+    "candidateAverage": 10615.71,
+    "candidateCount": 35,
+    "nationalAverage": 10637.73,
+    "nationalCount": 251,
+    "collectionMode": "realtime"
   }
 ]
