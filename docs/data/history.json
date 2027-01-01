@@ -110,5 +110,14 @@
     "nationalAverage": 10641.15,
     "nationalCount": 252,
     "collectionMode": "realtime"
+  },
+  {
+    "date": "2027-01-02",
+    "collectedAt": "2027-01-02T02:07:42+09:00",
+    "candidateAverage": 10615.71,
+    "candidateCount": 35,
+    "nationalAverage": 10644.9,
+    "nationalCount": 251,
+    "collectionMode": "realtime"
   }
 ]
