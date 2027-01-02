@@ -3,7 +3,7 @@
   "collectorVersion": "1.1",
   "codebookVersion": "2024-08-22",
   "state": "failed",
-  "attemptAt": "2027-01-02T13:05:50+09:00",
+  "attemptAt": "2027-01-02T20:20:13+09:00",
   "operationAt": "2027-01-02T02:07:42+09:00",
   "realtimeAt": "2027-01-02T02:07:42+09:00",
   "errors": [
@@ -17,20 +17,20 @@
         {
           "attempt": 1,
           "result": "timeout",
-          "durationMs": 30376
+          "durationMs": 30453
         },
         {
           "attempt": 2,
           "result": "timeout",
-          "durationMs": 30023
+          "durationMs": 30031
         },
         {
           "attempt": 3,
           "result": "timeout",
-          "durationMs": 30003
+          "durationMs": 30018
         }
       ],
-      "elapsedMs": 103403,
+      "elapsedMs": 103502,
       "rows": 0
     },
     "realtime": {
@@ -44,19 +44,19 @@
         {
           "attempt": 2,
           "result": "timeout",
-          "durationMs": 30032
+          "durationMs": 30031
         },
         {
           "attempt": 3,
           "result": "timeout",
-          "durationMs": 30031
+          "durationMs": 30024
         }
       ],
-      "elapsedMs": 103094,
+      "elapsedMs": 103086,
       "rows": 0
     }
   },
-  "consecutiveFailures": 1,
+  "consecutiveFailures": 2,
   "lastCompleteAt": "2027-01-02T02:07:42+09:00",
   "operationOk": false,
   "realtimeOk": false,
